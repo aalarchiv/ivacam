@@ -333,6 +333,16 @@ export async function confirmDiscardIfDirty(action: string): Promise<boolean> {
   return !project.hasUnsavedWork;
 }
 
+/// Start an EMPTY project: same dirty-check and pipeline-cache flush as the
+/// other replace flows, but nothing is imported afterwards. Explicit "new
+/// project" entry point behind the app-bar button and the overflow menu;
+/// tools and machine settings survive (see project-file-ops.clearProject).
+export async function newProject(): Promise<void> {
+  if (!(await confirmDiscardIfDirty(t('dialog.action.new_project')))) return;
+  project.clearProject();
+  await clearPipelineCacheOnReplace();
+}
+
 /// Desktop: native open dialog for `.ivac-project.json`. Browser: same
 /// hidden-input trick as openFile, but for project files.
 export async function openProject() {

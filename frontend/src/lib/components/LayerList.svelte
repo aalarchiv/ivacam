@@ -42,6 +42,7 @@
     /// provided, the panel header sprouts an Add+ dropdown that offers
     /// both creation paths in one place.
     onAddTextClick?: () => void;
+    onAddBackgroundClick?: () => void;
     /// Startup reopen affordance — replaces the old top-of-window
     /// reopen banner. When set, the empty card offers a "Reopen <name>"
     /// button beside the regular Open file CTA so the no-drawing state
@@ -55,6 +56,7 @@
     onActivate,
     onAddDrawingClick,
     onAddTextClick,
+    onAddBackgroundClick,
     reopenPrompt = null,
     onReopenAccept,
     onReopenDismiss,
@@ -74,6 +76,11 @@
     closeAddMenu();
     onAddDrawingClick?.();
   }
+  function clickAddBackground() {
+    addMenuOpen = false;
+    onAddBackgroundClick?.();
+  }
+
   function clickAddText() {
     closeAddMenu();
     onAddTextClick?.();
@@ -208,7 +215,7 @@
       <span class="group-name">{t('layers.title')}</span>
       <span class="group-count">{usableLayers.length}</span>
     {/if}
-    {#if onAddDrawingClick || onAddTextClick}
+    {#if onAddDrawingClick || onAddTextClick || onAddBackgroundClick}
       <div class="add-menu" class:open={addMenuOpen}>
         <button
           type="button"
@@ -249,6 +256,17 @@
                 title={t('layers.add.text.title')}
               >
                 <span class="label">{t('layers.add.text')}</span>
+              </button>
+            {/if}
+            {#if onAddBackgroundClick}
+              <button
+                type="button"
+                role="menuitem"
+                class="add-item"
+                onclick={clickAddBackground}
+                title={t('layers.add.background.title')}
+              >
+                <span class="label">{t('layers.add.background')}</span>
               </button>
             {/if}
           </div>

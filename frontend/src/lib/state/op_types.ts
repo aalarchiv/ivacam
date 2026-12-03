@@ -123,6 +123,10 @@ export interface OpBase {
   sourceCombine?: SourceCombine;
   depth: number;
   startDepth: number;
+  /// Rohteil-Aufmaß (mm) für alle Offset-Arbeitsgänge: positiv = mehr
+  /// Abstand zur Wand, negativ = näher heran bzw. über die Kante hinaus
+  /// (gestufte Fase). 0/undefined = Wand.
+  stockToLeaveMm?: number;
   /// Per-pass Z step (negative). null = inherit from the assigned
   /// tool's `defaultStep`.
   step: number | null;

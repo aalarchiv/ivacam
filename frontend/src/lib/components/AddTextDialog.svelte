@@ -53,6 +53,12 @@
 
   const BUNDLED_FONTS: BundledFont[] = [
     {
+      label: 'OSIFont (single-line, LGPL)',
+      path: '/fonts/osifont-lgpl3fe.ttf',
+      family: 'ivac-preview-osifont',
+      singleLine: true,
+    },
+    {
       label: 'ISO 3098 Regular (single-line)',
       path: '/fonts/ISO3098-Regular.svg',
       family: 'ivac-preview-iso3098-regular',
@@ -455,10 +461,20 @@
   }
 
   function switchToEngravingFont() {
-    // Heuristic: there's no bundled engraving font in v1 (license-vetting
-    // pending). Best we can do is point the user at the file picker.
-    d.useUserFont = true;
-    errorMsg = t('dialog.text.error.no_engraving_font');
+    // The ISO 3098 single-line fonts ship with the app (they are SVG 1.1
+    // stroke fonts, one pass per centreline). Point the picker at the first
+    // bundled single-line font instead of the old "nothing bundled" error.
+    const single = BUNDLED_FONTS.find((f) => f.singleLine);
+    if (!single) {
+      d.useUserFont = true;
+      errorMsg = t('dialog.text.error.no_engraving_font');
+      return;
+    }
+    d.useUserFont = false;
+    d.bundledFontPath = single.path;
+    errorMsg = null;
+    lastFontIsSingleLine = null;
+    void renderPreview();
   }
 
   function onUserFontPick(e: Event) {

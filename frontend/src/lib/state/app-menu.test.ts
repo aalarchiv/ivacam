@@ -40,11 +40,12 @@ describe('resolveShortcut', () => {
   const res = (k: string, mods = {}, target: unknown = DIV): ShortcutResolution | null =>
     resolveShortcut(key(k, mods, target));
 
-  it('maps ctrl/cmd combos to undo/redo/open/save and preventsDefault', () => {
+  it('maps ctrl/cmd combos to undo/redo/new/open/save and preventsDefault', () => {
     expect(res('z', { ctrl: true })).toEqual({ action: 'undo', preventDefault: true });
     expect(res('z', { meta: true })).toEqual({ action: 'undo', preventDefault: true });
     expect(res('y', { ctrl: true })).toEqual({ action: 'redo', preventDefault: true });
     expect(res('z', { ctrl: true, shift: true })).toEqual({ action: 'redo', preventDefault: true });
+    expect(res('n', { ctrl: true })).toEqual({ action: 'new', preventDefault: true });
     expect(res('o', { ctrl: true })).toEqual({ action: 'open', preventDefault: true });
     expect(res('s', { ctrl: true })).toEqual({ action: 'save', preventDefault: true });
   });
@@ -57,6 +58,7 @@ describe('resolveShortcut', () => {
   it('suppresses ctrl combos while typing so the field keeps native undo/save', () => {
     expect(res('z', { ctrl: true }, INPUT)).toBeNull();
     expect(res('s', { ctrl: true }, INPUT)).toBeNull();
+    expect(res('n', { ctrl: true }, INPUT)).toBeNull();
   });
 
   it('ignores ctrl combos when Alt is also held (reserved for other bindings)', () => {

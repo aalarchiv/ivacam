@@ -1,0 +1,17 @@
+OSIFont — freie CAD-Schrift nach ISO 3098
+=========================================
+
+Datei: osifont-lgpl3fe.ttf
+Quelle: https://github.com/hikikomori82/osifont
+Lizenz: GNU LGPL Version 3 mit GPL-Schriftausnahme (font exception)
+        (das Projekt bietet dieselbe Schrift auch unter GPLv3+FE und GPLv2+FE an)
+
+Die Schrift ist eine Einlinien-/Strichschrift: jedes Zeichen besteht aus
+einzelnen Linienzügen statt aus gefüllten Umrissen. Damit eignet sie sich
+unmittelbar zum Gravieren (ein Durchgang je Strich) und wird von ivaCAM
+über die Erkennung `is_single_line_font` als solche erkannt.
+
+Der vollständige Lizenztext steht unter
+https://www.gnu.org/licenses/lgpl-3.0.html sowie in der Quellablage
+(https://github.com/hikikomori82/osifont). Die Schriftausnahme erlaubt das
+Einbetten in Dokumente und Programme ohne Lizenzfolgen für die Inhalte.

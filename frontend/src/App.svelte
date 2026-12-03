@@ -9,6 +9,7 @@
   let scene3dLoading = $state(false);
   import LayerList from './lib/components/LayerList.svelte';
   import TextList from './lib/components/TextList.svelte';
+  import AddBackgroundDialog from './lib/components/AddBackgroundDialog.svelte';
   import OperationsList from './lib/components/OperationsList.svelte';
   import BottomSheet from './lib/components/BottomSheet.svelte';
   import PullToRefresh from './lib/components/PullToRefresh.svelte';
@@ -56,6 +57,7 @@
   /// loaded so in-progress drafts survive tab switches.
   let mainTab = $state<'project' | 'machine' | 'tools' | 'settings' | 'help' | 'about'>('project');
   let addTextOpen = $state(false);
+  let bgOpen = $state(false);
   let reportOpen = $state(false);
   /// Build-time version stamp baked by vite.config.ts. Surfaces in
   /// the window title and the Help → About dialog so users can
@@ -134,9 +136,11 @@
   import { project } from './lib/state/project.svelte';
   import { i18n, resolveLocale, t } from './lib/i18n';
   import { workspace } from './lib/state/workspace.svelte';
+  import { startToolsetBackup } from './lib/state/toolset-backup.svelte';
   import ConfirmPrompt from './lib/components/ConfirmPrompt.svelte';
   import {
     addDrawing,
+    newProject,
     openAny,
     saveProject,
     exportGeneratedGcode,
@@ -260,6 +264,7 @@
   });
 
   onMount(() => {
+    startToolsetBackup();
     document.documentElement.dataset.theme = project.data.settings.theme;
     i18n.setPreference(project.data.settings.language);
     document.documentElement.lang = resolveLocale(project.data.settings.language);
@@ -606,6 +611,9 @@
       case 'redo':
         project.redo();
         break;
+      case 'new':
+        void newProject();
+        break;
       case 'open':
         void openAny();
         break;
@@ -835,6 +843,15 @@
              they collapse into the ☰ overflow menu (see .wide-actions CSS
              + AppBarOverflowMenu compact items). -->
         <div class="wide-actions">
+          <button
+            type="button"
+            class="ab-btn"
+            onclick={() => void newProject()}
+            disabled={project.loading}
+            title={t('app.bar.new.title')}
+          >
+            {t('app.bar.new')}
+          </button>
           <button type="button" class="ab-btn" onclick={() => openAny()} disabled={project.loading}>
             {t('app.bar.open')}
           </button>
@@ -944,6 +961,7 @@
         </div>
         <AppBarOverflowMenu
           onOpenRecent={(path) => void openRecentProject(path)}
+          onNewProject={() => void newProject()}
           onOpen={() => openAny()}
           onSaveProject={() => void saveProject()}
           onSaveGcode={(side) => void exportGeneratedGcode(gcodeDialect, side)}
@@ -1011,6 +1029,7 @@
               onActivate={() => toggleSl('layers')}
               onAddDrawingClick={() => addDrawing()}
               onAddTextClick={() => (addTextOpen = true)}
+              onAddBackgroundClick={() => (bgOpen = true)}
               reopenPrompt={sessionUi.reopenPrompt}
               onReopenAccept={acceptReopen}
               onReopenDismiss={dismissReopen}
@@ -1106,6 +1125,14 @@
 
   <!-- ============== TOOLBAR (single row) ====================== -->
   <div class="toolbar" class:tab-hidden={mainTab !== 'project'}>
+    <button
+      class="tb-btn"
+      onclick={() => void newProject()}
+      disabled={project.loading}
+      title={t('app.toolbar.new_tip')}
+    >
+      {t('app.bar.new')}
+    </button>
     <button
       class="tb-btn primary"
       onclick={() => openAny()}
@@ -1371,6 +1398,7 @@
           onActivate={() => activateSidebarPane('layers')}
           onAddDrawingClick={() => addDrawing()}
           onAddTextClick={() => (addTextOpen = true)}
+          onAddBackgroundClick={() => (bgOpen = true)}
           reopenPrompt={sessionUi.reopenPrompt}
           onReopenAccept={acceptReopen}
           onReopenDismiss={dismissReopen}
@@ -1436,7 +1464,9 @@
 
   {#if AddTextDialog}
     {@const C = AddTextDialog}
-    <C open={addTextOpen} onClose={() => (addTextOpen = false)} />
+    <C open={addTextOpen} onClose={() => (addTextOpen = false)} />{/if}
+  {#if bgOpen}
+    <AddBackgroundDialog open={true} onClose={() => (bgOpen = false)} />
   {/if}
   {#if reportOpen && ReportDialog}
     {@const C = ReportDialog}

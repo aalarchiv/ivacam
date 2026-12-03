@@ -1,0 +1,52 @@
+name: windows-bau
+# Baut die Windows-Installationspakete (NSIS .exe und .msi) aus diesem Zweig.
+# Läuft auf GitHub-Windows-Läufern; das Ergebnis liegt als Artifact bereit.
+# Nur auf Zuruf bzw. bei Tags — ein Windows-Bau je Push waere Verschwendung.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: pnpm
+        run: npm install -g pnpm@10
+
+      - name: Frontend-Abhängigkeiten
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+
+      - uses: dtolnay/rust-toolchain@1.88.0
+
+      - name: wasm-pack
+        # Das npm-Paket lädt die fertige Binärfassung — `cargo install`
+        # scheitert hier, weil wasm-pack 0.15 einen neueren Rustc verlangt
+        # als der im Projekt festgelegte 1.88.
+        run: npm install -g wasm-pack
+
+      - name: tauri-cli
+        # tauri-cli 2.13 verlangt rustc >= 1.92; das Projekt selbst bleibt
+        # bei 1.88 (rust-toolchain.toml). Deshalb den CLI-Bau auf stable.
+        run: cargo +stable install tauri-cli --version "^2" --locked
+
+      - name: Bauen (NSIS + MSI)
+        working-directory: crates/ivac-tauri
+        run: cargo tauri build --bundles nsis,msi
+        env:
+          RUSTC_WRAPPER: ''
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ivaCAM-windows
+          if-no-files-found: error
+          path: |
+            target/release/bundle/nsis/*.exe
+            target/release/bundle/msi/*.msi

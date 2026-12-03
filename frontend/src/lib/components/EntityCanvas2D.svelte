@@ -55,6 +55,8 @@
   } from '../canvas/stock-gizmo';
   import { RegionPathCache, drawRegions } from '../canvas/render/regions';
   import { drawTextPreview } from '../canvas/render/text';
+  import { drawBackgroundImage } from '../canvas/background-image';
+  import { backgroundImage } from '../state/background-image.svelte';
   import { drawImportedWireframe, drawEntityHalos } from '../canvas/render/entities';
   import { drawTabs } from '../canvas/render/tabs';
   import { drawApproachPoint } from '../canvas/render/approach';
@@ -244,6 +246,8 @@
     // a pan (which already repaints this layer), so no new regression.
     void project.data.reliefSources;
     void project.data.operations;
+    void backgroundImage.state;
+    void backgroundImage.element;
     void view.zoom;
     void view.panX;
     void view.panY;
@@ -1617,6 +1621,7 @@
       project.data.machine.workArea,
     );
     drawStock(ctx, project2, stockBox, themeVar('--stock-edge', '#888'));
+    drawBackgroundImage(ctx, project2, scale, backgroundImage.state, backgroundImage.element);
     // Phone: overlay grab handles so the stock rect is directly
     // manipulable (move + resize) without a sidebar (7jug.15). Desktop
     // edits stock via the StockPanel, so the gizmo is narrow-only.

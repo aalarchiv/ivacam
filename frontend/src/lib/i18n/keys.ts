@@ -18,6 +18,8 @@ export type MsgKey =
   | "about.third_party"
   | "about.third_party.intro"
   | "about.title"
+  | "app.bar.new"
+  | "app.bar.new.title"
   | "app.bar.open"
   | "app.bar.save"
   | "app.drop.sub"
@@ -83,6 +85,7 @@ export type MsgKey =
   | "app.tab.settings_tip"
   | "app.tab.tools"
   | "app.tab.tools_tip"
+  | "app.toolbar.new_tip"
   | "app.toolbar.open_tip"
   | "app.toolbar.save_tip"
   | "app.undo.aria"
@@ -135,10 +138,42 @@ export type MsgKey =
   | "common.save_ellipsis"
   | "dialog.action.load_recent_project"
   | "dialog.action.load_sample"
+  | "dialog.action.new_project"
   | "dialog.action.open_another_file"
   | "dialog.action.open_another_project"
   | "dialog.action.open_dropped_drawing"
   | "dialog.action.open_dropped_project"
+  | "dialog.bg.file"
+  | "dialog.bg.intro"
+  | "dialog.bg.loaded"
+  | "dialog.bg.opacity"
+  | "dialog.bg.pos_x"
+  | "dialog.bg.pos_y"
+  | "dialog.bg.remove"
+  | "dialog.bg.rotation"
+  | "dialog.bg.size"
+  | "dialog.bg.title"
+  | "dialog.bg.visible"
+  | "dialog.bg.width"
+  | "dialog.dowel.add"
+  | "dialog.dowel.angle"
+  | "dialog.dowel.count"
+  | "dialog.dowel.depth"
+  | "dialog.dowel.diameter"
+  | "dialog.dowel.holes"
+  | "dialog.dowel.intro"
+  | "dialog.dowel.no_tool"
+  | "dialog.dowel.pin_diameter"
+  | "dialog.dowel.pin_offset"
+  | "dialog.dowel.pins"
+  | "dialog.dowel.pins_count"
+  | "dialog.dowel.row_length"
+  | "dialog.dowel.spacing"
+  | "dialog.dowel.start_x"
+  | "dialog.dowel.start_y"
+  | "dialog.dowel.title"
+  | "dialog.dowel.tool"
+  | "dialog.dowel.tool_deviation"
   | "dialog.export_stl.no_stock"
   | "dialog.loading.dxf"
   | "dialog.loading.file"
@@ -148,10 +183,47 @@ export type MsgKey =
   | "dialog.loading.sample"
   | "dialog.loading.stl"
   | "dialog.loading.svg"
+  | "dialog.miter.add"
+  | "dialog.miter.angle"
+  | "dialog.miter.capped"
+  | "dialog.miter.depth"
+  | "dialog.miter.intro"
+  | "dialog.miter.mismatch"
+  | "dialog.miter.mode"
+  | "dialog.miter.mode.stepped"
+  | "dialog.miter.mode.vbit"
+  | "dialog.miter.no_tool"
+  | "dialog.miter.passes"
+  | "dialog.miter.source"
+  | "dialog.miter.source_all"
+  | "dialog.miter.source_selection"
+  | "dialog.miter.stepdown"
+  | "dialog.miter.stepped_hint"
+  | "dialog.miter.tip_needed"
+  | "dialog.miter.title"
+  | "dialog.miter.tool"
+  | "dialog.miter.width"
   | "dialog.open_drawing.add_to_layers"
   | "dialog.open_drawing.body"
   | "dialog.open_drawing.new_project"
   | "dialog.open_drawing.title"
+  | "dialog.qr.add"
+  | "dialog.qr.data"
+  | "dialog.qr.ec"
+  | "dialog.qr.module"
+  | "dialog.qr.modules"
+  | "dialog.qr.no_tool"
+  | "dialog.qr.origin_x"
+  | "dialog.qr.origin_y"
+  | "dialog.qr.quiet"
+  | "dialog.qr.rects"
+  | "dialog.qr.size"
+  | "dialog.qr.style"
+  | "dialog.qr.style.engrave"
+  | "dialog.qr.style.none"
+  | "dialog.qr.style.pocket"
+  | "dialog.qr.title"
+  | "dialog.qr.tool"
   | "dialog.quit.confirm_body"
   | "dialog.quit.discard_quit"
   | "dialog.quit.quit"
@@ -291,6 +363,8 @@ export type MsgKey =
   | "genbar.time.toolchange"
   | "genbar.time.total"
   | "layers.add"
+  | "layers.add.background"
+  | "layers.add.background.title"
   | "layers.add.open_file"
   | "layers.add.open_file.title"
   | "layers.add.text"
@@ -506,6 +580,7 @@ export type MsgKey =
   | "menu.aria.more_actions"
   | "menu.aria.trigger"
   | "menu.exit"
+  | "menu.new"
   | "menu.no_recent"
   | "menu.open"
   | "menu.recent_projects"
@@ -754,16 +829,19 @@ export type MsgKey =
   | "ops.help.chamfer"
   | "ops.help.cycle_marker"
   | "ops.help.dovetail"
+  | "ops.help.dowel"
   | "ops.help.drag_knife"
   | "ops.help.drill"
   | "ops.help.engrave"
   | "ops.help.gcode_include"
   | "ops.help.homing"
+  | "ops.help.miter"
   | "ops.help.pause"
   | "ops.help.pocket"
   | "ops.help.pocket_outside"
   | "ops.help.probe"
   | "ops.help.profile"
+  | "ops.help.qr"
   | "ops.help.raster_engrave"
   | "ops.help.relief_mill"
   | "ops.help.t_slot"
@@ -780,16 +858,19 @@ export type MsgKey =
   | "ops.kind.chamfer"
   | "ops.kind.cycle_marker"
   | "ops.kind.dovetail"
+  | "ops.kind.dowel"
   | "ops.kind.drag_knife"
   | "ops.kind.drill"
   | "ops.kind.engrave"
   | "ops.kind.gcode_include"
   | "ops.kind.homing"
+  | "ops.kind.miter"
   | "ops.kind.pause"
   | "ops.kind.pocket"
   | "ops.kind.pocket_outside"
   | "ops.kind.probe"
   | "ops.kind.profile"
+  | "ops.kind.qr"
   | "ops.kind.raster_engrave"
   | "ops.kind.relief_mill"
   | "ops.kind.t_slot"
@@ -1283,6 +1364,7 @@ export type MsgKey =
   | "shortcuts.canvas2d.select"
   | "shortcuts.global.add_text"
   | "shortcuts.global.escape"
+  | "shortcuts.global.new_project"
   | "shortcuts.global.redo"
   | "shortcuts.global.show_help"
   | "shortcuts.global.undo"
@@ -1685,6 +1767,8 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "about.third_party",
   "about.third_party.intro",
   "about.title",
+  "app.bar.new",
+  "app.bar.new.title",
   "app.bar.open",
   "app.bar.save",
   "app.drop.sub",
@@ -1750,6 +1834,7 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "app.tab.settings_tip",
   "app.tab.tools",
   "app.tab.tools_tip",
+  "app.toolbar.new_tip",
   "app.toolbar.open_tip",
   "app.toolbar.save_tip",
   "app.undo.aria",
@@ -1802,10 +1887,42 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "common.save_ellipsis",
   "dialog.action.load_recent_project",
   "dialog.action.load_sample",
+  "dialog.action.new_project",
   "dialog.action.open_another_file",
   "dialog.action.open_another_project",
   "dialog.action.open_dropped_drawing",
   "dialog.action.open_dropped_project",
+  "dialog.bg.file",
+  "dialog.bg.intro",
+  "dialog.bg.loaded",
+  "dialog.bg.opacity",
+  "dialog.bg.pos_x",
+  "dialog.bg.pos_y",
+  "dialog.bg.remove",
+  "dialog.bg.rotation",
+  "dialog.bg.size",
+  "dialog.bg.title",
+  "dialog.bg.visible",
+  "dialog.bg.width",
+  "dialog.dowel.add",
+  "dialog.dowel.angle",
+  "dialog.dowel.count",
+  "dialog.dowel.depth",
+  "dialog.dowel.diameter",
+  "dialog.dowel.holes",
+  "dialog.dowel.intro",
+  "dialog.dowel.no_tool",
+  "dialog.dowel.pin_diameter",
+  "dialog.dowel.pin_offset",
+  "dialog.dowel.pins",
+  "dialog.dowel.pins_count",
+  "dialog.dowel.row_length",
+  "dialog.dowel.spacing",
+  "dialog.dowel.start_x",
+  "dialog.dowel.start_y",
+  "dialog.dowel.title",
+  "dialog.dowel.tool",
+  "dialog.dowel.tool_deviation",
   "dialog.export_stl.no_stock",
   "dialog.loading.dxf",
   "dialog.loading.file",
@@ -1815,10 +1932,47 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "dialog.loading.sample",
   "dialog.loading.stl",
   "dialog.loading.svg",
+  "dialog.miter.add",
+  "dialog.miter.angle",
+  "dialog.miter.capped",
+  "dialog.miter.depth",
+  "dialog.miter.intro",
+  "dialog.miter.mismatch",
+  "dialog.miter.mode",
+  "dialog.miter.mode.stepped",
+  "dialog.miter.mode.vbit",
+  "dialog.miter.no_tool",
+  "dialog.miter.passes",
+  "dialog.miter.source",
+  "dialog.miter.source_all",
+  "dialog.miter.source_selection",
+  "dialog.miter.stepdown",
+  "dialog.miter.stepped_hint",
+  "dialog.miter.tip_needed",
+  "dialog.miter.title",
+  "dialog.miter.tool",
+  "dialog.miter.width",
   "dialog.open_drawing.add_to_layers",
   "dialog.open_drawing.body",
   "dialog.open_drawing.new_project",
   "dialog.open_drawing.title",
+  "dialog.qr.add",
+  "dialog.qr.data",
+  "dialog.qr.ec",
+  "dialog.qr.module",
+  "dialog.qr.modules",
+  "dialog.qr.no_tool",
+  "dialog.qr.origin_x",
+  "dialog.qr.origin_y",
+  "dialog.qr.quiet",
+  "dialog.qr.rects",
+  "dialog.qr.size",
+  "dialog.qr.style",
+  "dialog.qr.style.engrave",
+  "dialog.qr.style.none",
+  "dialog.qr.style.pocket",
+  "dialog.qr.title",
+  "dialog.qr.tool",
   "dialog.quit.confirm_body",
   "dialog.quit.discard_quit",
   "dialog.quit.quit",
@@ -1958,6 +2112,8 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "genbar.time.toolchange",
   "genbar.time.total",
   "layers.add",
+  "layers.add.background",
+  "layers.add.background.title",
   "layers.add.open_file",
   "layers.add.open_file.title",
   "layers.add.text",
@@ -2173,6 +2329,7 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "menu.aria.more_actions",
   "menu.aria.trigger",
   "menu.exit",
+  "menu.new",
   "menu.no_recent",
   "menu.open",
   "menu.recent_projects",
@@ -2421,16 +2578,19 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "ops.help.chamfer",
   "ops.help.cycle_marker",
   "ops.help.dovetail",
+  "ops.help.dowel",
   "ops.help.drag_knife",
   "ops.help.drill",
   "ops.help.engrave",
   "ops.help.gcode_include",
   "ops.help.homing",
+  "ops.help.miter",
   "ops.help.pause",
   "ops.help.pocket",
   "ops.help.pocket_outside",
   "ops.help.probe",
   "ops.help.profile",
+  "ops.help.qr",
   "ops.help.raster_engrave",
   "ops.help.relief_mill",
   "ops.help.t_slot",
@@ -2447,16 +2607,19 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "ops.kind.chamfer",
   "ops.kind.cycle_marker",
   "ops.kind.dovetail",
+  "ops.kind.dowel",
   "ops.kind.drag_knife",
   "ops.kind.drill",
   "ops.kind.engrave",
   "ops.kind.gcode_include",
   "ops.kind.homing",
+  "ops.kind.miter",
   "ops.kind.pause",
   "ops.kind.pocket",
   "ops.kind.pocket_outside",
   "ops.kind.probe",
   "ops.kind.profile",
+  "ops.kind.qr",
   "ops.kind.raster_engrave",
   "ops.kind.relief_mill",
   "ops.kind.t_slot",
@@ -2950,6 +3113,7 @@ export const MSG_KEYS: readonly MsgKey[] = [
   "shortcuts.canvas2d.select",
   "shortcuts.global.add_text",
   "shortcuts.global.escape",
+  "shortcuts.global.new_project",
   "shortcuts.global.redo",
   "shortcuts.global.show_help",
   "shortcuts.global.undo",

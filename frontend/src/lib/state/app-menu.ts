@@ -18,6 +18,7 @@
 export type ShortcutAction =
   | 'undo'
   | 'redo'
+  | 'new'
   | 'open'
   | 'save'
   | 'escape'
@@ -63,6 +64,10 @@ export function resolveShortcut(e: KeyboardEvent): ShortcutResolution | null {
     if ((k === 'y' && !e.shiftKey) || (k === 'z' && e.shiftKey)) {
       if (isTypingTarget(e.target)) return null;
       return { action: 'redo', preventDefault: true };
+    }
+    if (k === 'n' && !e.shiftKey) {
+      if (isTypingTarget(e.target)) return null;
+      return { action: 'new', preventDefault: true };
     }
     if (k === 'o' && !e.shiftKey) {
       if (isTypingTarget(e.target)) return null;

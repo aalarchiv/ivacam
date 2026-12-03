@@ -20,6 +20,8 @@
     /// under the compact CSS breakpoint; on wider phones the inline
     /// buttons are used and these stay hidden.
     onOpen: () => void;
+    /// Start an empty project (dirty-check handled by the caller).
+    onNewProject: () => void;
     onSaveProject: () => void;
     onSaveGcode: (side: 'front' | 'back') => void;
     onSaveStl: () => void;
@@ -41,6 +43,7 @@
   let {
     onOpenRecent,
     onOpen,
+    onNewProject,
     onSaveProject,
     onSaveGcode,
     onSaveStl,
@@ -165,6 +168,16 @@
         </button>
         <div class="menu-sep" role="separator"></div>
       </div>
+      <button
+        type="button"
+        class="menu-item"
+        role="menuitem"
+        disabled={loading}
+        onclick={() => run(onNewProject)}
+      >
+        <span>{t('menu.new')}</span>
+      </button>
+      <div class="menu-sep" role="separator"></div>
       <button
         type="button"
         class="menu-item"

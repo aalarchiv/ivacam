@@ -759,6 +759,9 @@ function buildOp(opIn: OpEntry, machine: MachineSettings): WireOp {
       ...(op.throughDepth !== undefined && op.throughDepth > 0
         ? { through_depth: op.throughDepth }
         : {}),
+      ...(op.stockToLeaveMm !== undefined && op.stockToLeaveMm !== 0
+        ? { stock_to_leave_mm: op.stockToLeaveMm }
+        : {}),
       ...(op.depthList && op.depthList.length > 0 ? { depth_list: op.depthList } : {}),
     },
     // Emit `group` only when set and non-empty. The Rust serde

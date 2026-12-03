@@ -36,7 +36,7 @@ export interface AppSettings {
   /// `detectLocale` in lib/i18n); `en` / `de` force a specific language.
   /// Language is a display-only preference — project files stay
   /// language-agnostic (they store enum keys, never translated labels).
-  language: 'auto' | 'en' | 'de';
+  language: 'auto' | 'en' | 'de' | 'ko';
   previewMode: 'wireframe' | 'solid' | 'both';
   solidColor: string;
   solidOpacity: number;
@@ -244,16 +244,79 @@ export class ProjectDataState {
   /// the operations list lands. Today these don't drive Generate yet
   /// (the legacy setup path is still wired) but they're persisted via
   /// .vc-project so the user can curate a stable set across sessions.
+  /// Startpaket für ein frisches Projekt: zwei Schaftfräser, zwei Bohrer
+  /// (mit Pek-Schritt, damit Dübel sofort funktionieren), ein 90°-V-Bit für
+  /// Gehrung/Fase/V-Carve und ein Gravierstichel. Alles änderbar; die Liste
+  /// wird im Projekt gespeichert (O-318).
   tools = $state<ToolEntry[]>([
     {
       id: 1,
-      name: '3mm endmill',
+      name: '3 mm Schaftfräser',
       kind: 'endmill',
       diameter: 3,
       flutes: 2,
       speed: 18000,
       plungeRate: 100,
       feedRate: 800,
+      coolant: 'off',
+    },
+    {
+      id: 2,
+      name: '6 mm Schaftfräser',
+      kind: 'endmill',
+      diameter: 6,
+      flutes: 2,
+      speed: 16000,
+      plungeRate: 150,
+      feedRate: 1200,
+      coolant: 'off',
+    },
+    {
+      id: 3,
+      name: '6 mm Bohrer',
+      kind: 'drill',
+      diameter: 6,
+      flutes: 2,
+      speed: 12000,
+      plungeRate: 120,
+      feedRate: 400,
+      coolant: 'off',
+      defaultPeckStepMm: 3,
+    },
+    {
+      id: 4,
+      name: '8 mm Bohrer',
+      kind: 'drill',
+      diameter: 8,
+      flutes: 2,
+      speed: 10000,
+      plungeRate: 120,
+      feedRate: 400,
+      coolant: 'off',
+      defaultPeckStepMm: 3,
+    },
+    {
+      id: 5,
+      name: 'V-Bit 90° (12,7 mm)',
+      kind: 'v_bit',
+      diameter: 12.7,
+      tipDiameter: 0.2,
+      tipAngleDeg: 90,
+      flutes: 1,
+      speed: 16000,
+      plungeRate: 120,
+      feedRate: 900,
+      coolant: 'off',
+    },
+    {
+      id: 6,
+      name: '2 mm Gravierstichel',
+      kind: 'engraver',
+      diameter: 2,
+      flutes: 2,
+      speed: 20000,
+      plungeRate: 100,
+      feedRate: 500,
       coolant: 'off',
     },
   ]);

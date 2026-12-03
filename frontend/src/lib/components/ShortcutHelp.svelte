@@ -62,6 +62,8 @@
         <dl>
           <dt><kbd>T</kbd></dt>
           <dd>{t('shortcuts.global.add_text')}</dd>
+          <dt><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>N</kbd></dt>
+          <dd>{t('shortcuts.global.new_project')}</dd>
           <dt><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Z</kbd></dt>
           <dd>{t('shortcuts.global.undo')}</dd>
           <dt><kbd>Ctrl</kbd> + <kbd>Y</kbd></dt>

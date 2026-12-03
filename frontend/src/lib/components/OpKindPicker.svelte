@@ -4,7 +4,7 @@
 
   /// Synthetic kind that wraps a regular Pocket op with frame_shape +
   /// difference combine pre-filled. Exported so callers can switch on it.
-  export type PickerKind = OpKind | 'pocket_outside';
+  export type PickerKind = OpKind | 'pocket_outside' | 'miter' | 'dowel' | 'qr';
 
   /// Localized display label for an op kind. The enum *key* is stable
   /// (project-file compatibility); only the label is translated. Reactive
@@ -45,6 +45,9 @@
     'drill',
     'thread',
     'chamfer',
+    'miter',
+    'dowel',
+    'qr',
     'engrave',
     'drag_knife',
     't_slot',
@@ -63,6 +66,9 @@
   export const PICKER_ICON: Record<PickerKind, string> = {
     ...KIND_ICON,
     pocket_outside: '⊞',
+    miter: '◺',
+    dowel: '⊙',
+    qr: '▦',
   };
 
   /// Localized display label for a picker kind (op kinds + the synthetic
@@ -111,6 +117,9 @@
     drill: ['mill'],
     thread: ['mill'],
     chamfer: ['mill'],
+    miter: ['mill'],
+    dowel: ['mill'],
+    qr: ['mill', 'laser'],
     engrave: ['mill', 'laser'],
     drag_knife: ['drag'],
     t_slot: ['mill'],

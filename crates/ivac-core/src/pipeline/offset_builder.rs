@@ -280,15 +280,21 @@ pub(super) fn build_op_offsets(
     //  sets directly. Removing this loop was the unblock to taking `objects`
     //  by shared reference.)
 
-    // stock_to_leave_mm shifts the cutter centerline farther from
-    // the geometric wall on EVERY offset-cascade op (Profile + Pocket).
+    // stock_to_leave_mm shifts the cutter centerline relative to the
+    // geometric wall on EVERY offset-cascade op (Profile + Pocket).
     // For Profile-Inside the cutter walks `tool_radius + stock_to_leave`
     // inside the boundary; for Pocket the inset wall sits at the same
     // distance. The effect is identical to bumping every offset by the
     // configured amount, so we fold it into `radius` once and let the
     // existing cascade code see the augmented value.
-    let stock_to_leave = effective_op.params.stock_to_leave_mm.max(0.0);
-    let radius = setup.tool.diameter * 0.5 + stock_to_leave;
+    //
+    // NEGATIVE values are allowed on purpose: the stepped miter (O-319)
+    // drives the cutter *closer* to the wall than one tool radius so it
+    // trims the edge, which is what a bevel needs. The effective radius is
+    // floored at 0 — a negative radius would invert every offset and cut
+    // outside the intended region.
+    let stock_to_leave = effective_op.params.stock_to_leave_mm;
+    let radius = (setup.tool.diameter * 0.5 + stock_to_leave).max(0.0);
     // Lateral step between consecutive Pocket cuts. Default 0.5
     // overlap = step is half the tool diameter (≈ tool radius). The
     // explicit param lets the user dial it tighter for cleaner fill or

@@ -10,6 +10,7 @@
   import { warningFocus } from '../state/warning-focus.svelte';
   import { isProgramOnlyOp } from '../state/op_types';
   import OpPropertiesPanel from './OpPropertiesPanel.svelte';
+  import AddOpDialogs from './AddOpDialogs.svelte';
   import OpKindPicker, {
     KIND_ICON,
     kindLabel,
@@ -244,7 +245,14 @@
     }
   }
 
+  let addDialog = $state<import('./AddOpDialogs.svelte').AddOpDialogKind | null>(null);
+
   function pick(kind: PickerKind) {
+    if (kind === 'qr' || kind === 'dowel' || kind === 'miter') {
+      pickerOpen = false;
+      addDialog = kind;
+      return;
+    }
     if (kind === 'pocket_outside') {
       addPocketOutside();
     } else {
@@ -601,6 +609,8 @@
     {/if}
   {/if}
 </div>
+
+<AddOpDialogs which={addDialog} onClose={() => (addDialog = null)} />
 
 <style>
   /* Project-level tool-grouping toggle above the ops list. */

@@ -10,10 +10,15 @@ DejaVu Sans is a Vera-derivative font under the
 permissive BSD-style license that allows free redistribution and bundling.
 Used for Profile / Pocket / Carve / Outline styles.
 
-## Engraving / single-line font (slot reserved)
+## osifont-lgpl3fe.ttf (single-line, bundled)
 
-A bundled engraving (Hershey-style) font is tracked in the issue queue —
-license-vetting takes longer than the rt1.5 budget allowed. Until then,
-users can supply their own single-line TTF (RhSS, OSIFont, etc.) via the
-dialog's file picker; the `is_single_line_font` heuristic auto-detects
-the family and the dialog drives the Engraving warning chip accordingly.
+OSIFont is a free ISO 3098 CAD font built from single strokes rather than
+filled outlines, so an Engrave op gets exactly one pass per stroke. It is
+dual/tri-licensed by its authors; this copy is the
+**LGPL-3.0-or-later with GPL font exception** variant, which is compatible
+with ivaCAM's GPL-3.0-or-later. See `NOTICE-OSIFont.txt` and
+<https://github.com/hikikomori82/osifont>.
+
+The ISO 3098 SVG fonts stay bundled as well (useful for technical drawings
+with the classic ISO look), and `is_single_line_font` still auto-detects any
+user-supplied single-line TTF (RhSS, your own Hershey port, …).

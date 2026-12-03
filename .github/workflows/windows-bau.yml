@@ -1,9 +1,10 @@
 name: windows-bau
 # Baut die Windows-Installationspakete (NSIS .exe und .msi) aus diesem Zweig.
 # Läuft auf GitHub-Windows-Läufern; das Ergebnis liegt als Artifact bereit.
+# Nur auf Zuruf bzw. bei Tags — ein Windows-Bau je Push waere Verschwendung.
 on:
   push:
-    branches: [linux-packaging-und-generatoren]
+    tags: ['v*']
   workflow_dispatch:
 
 jobs:

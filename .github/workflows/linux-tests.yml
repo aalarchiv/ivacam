@@ -16,7 +16,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.88.0
 
       - name: Bauwerkzeuge
-        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev
+        # lld: .cargo/config.toml linkt mit -fuse-ld=lld; ohne lld bricht der Link ab
+        # ("collect2: cannot find 'ld'").
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev lld
 
       - name: Kerntests
         run: cargo test -p ivac-core --release

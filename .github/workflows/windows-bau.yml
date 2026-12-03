@@ -26,7 +26,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.88.0
 
       - name: wasm-pack
-        run: cargo install wasm-pack --locked
+        # Das npm-Paket lädt die fertige Binärfassung — `cargo install`
+        # scheitert hier, weil wasm-pack 0.15 einen neueren Rustc verlangt
+        # als der im Projekt festgelegte 1.88.
+        run: npm install -g wasm-pack
 
       - name: tauri-cli
         run: cargo install tauri-cli --version "^2" --locked

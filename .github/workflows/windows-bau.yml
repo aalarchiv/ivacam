@@ -32,7 +32,9 @@ jobs:
         run: npm install -g wasm-pack
 
       - name: tauri-cli
-        run: cargo install tauri-cli --version "^2" --locked
+        # tauri-cli 2.13 verlangt rustc >= 1.92; das Projekt selbst bleibt
+        # bei 1.88 (rust-toolchain.toml). Deshalb den CLI-Bau auf stable.
+        run: cargo +stable install tauri-cli --version "^2" --locked
 
       - name: Bauen (NSIS + MSI)
         working-directory: crates/ivac-tauri

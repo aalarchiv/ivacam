@@ -1,0 +1,24 @@
+name: linux-tests
+# Kern-Tests (Referenzteil, Schriften, gestufte Fase) auf GitHub-Läufern.
+# Der Haus-Läufer kann wegen eines fehlenden Linkers keine Rust-Builds
+# (F-341); hier läuft es zuverlässig und kostenlos für öffentliche Ablagen.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@1.88.0
+
+      - name: Bauwerkzeuge
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev
+
+      - name: Kerntests
+        run: cargo test -p ivac-core --release
+        env:
+          RUSTC_WRAPPER: ''
